@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koffie & je hart — Wat klopt er niet?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso:   #1C0F08;
+    --mokka:      #4A2515;
+    --roast:      #6B3820;
+    --warm:       #8B5530;
+    --crema:      #E8D5B0;
+    --cream:      #F5ECD8;
+    --milk:       #FAF5EC;
+    --gold:       #C4952A;
+    --gold-light: #DDB96A;
+    --text-dark:  #1C0F08;
+    --text-mid:   #4A2515;
+    --text-soft:  #7A5540;
+    --myth-red:   #8B2020;
+    --truth-green:#2A5C3A;
+    --why-muted:  #5A4030;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--milk);
+    color: var(--text-dark);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+ 
+  /* ── HERO ─────────────────────────────── */
+  .hero {
+    background: var(--espresso);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(107,56,32,0.55) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,37,21,0.7) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--milk));
+    pointer-events: none;
+  }
+ 
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+ 
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.92;
+    color: var(--crema);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+ 
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+ 
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    font-style: italic;
+    color: rgba(232,213,176,0.6);
+    margin-top: 1.8rem;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+ 
+  .hero-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2.5rem 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+ 
+  .hero-dek {
+    font-size: 0.85rem;
+    color: rgba(232,213,176,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+ 
+  /* ── STUDY BANNER ─────────────────────── */
+  .study-banner {
+    background: var(--mokka);
+    padding: 5rem 8vw;
+    position: relative;
+  }
+ 
+  .study-banner::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: -3rem;
+    left: 5vw;
+    line-height: 1;
+    pointer-events: none;
+  }
+ 
+  .study-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+ 
+  .study-citation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
+    font-style: italic;
+    color: var(--crema);
+    max-width: 700px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+ 
+  .study-citation strong {
+    font-weight: 600;
+    font-style: normal;
+    color: var(--gold-light);
+  }
+ 
+  .findings {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 680px;
+  }
+ 
+  .finding {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    background: rgba(255,255,255,0.06);
+    border-left: 2px solid var(--gold);
+    padding: 1.1rem 1.5rem;
+  }
+ 
+  .finding-icon {
+    font-size: 1.1rem;
+    margin-top: 0.05rem;
+    flex-shrink: 0;
+  }
+ 
+  .finding-text {
+    font-size: 0.9rem;
+    color: var(--crema);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+ 
+  .finding-text strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+ 
+  /* ── SECTION WRAPPER ──────────────────── */
+  .section {
+    padding: 6rem 8vw;
+  }
+ 
+  .section-alt {
+    background: var(--cream);
+  }
+ 
+  .section-dark {
+    background: var(--roast);
+  }
+ 
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+ 
+  .section-number {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+ 
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    color: var(--mokka);
+    line-height: 1.1;
+  }
+ 
+  .section-dark .section-title {
+    color: var(--crema);
+  }
+ 
+  .section-title-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 1.2rem;
+  }
+ 
+  /* ── MYTHS ────────────────────────────── */
+  .myths-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+ 
+  .myth-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid rgba(74,37,21,0.12);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+ 
+  .myth-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+ 
+  .myth-card:last-child {
+    border-bottom: none;
+  }
+ 
+  .myth-left {
+    padding: 2.5rem 3rem 2.5rem 0;
+    border-right: 1px solid rgba(74,37,21,0.12);
+  }
+ 
+  .myth-right {
+    padding: 2.5rem 0 2.5rem 3rem;
+  }
+ 
+  .myth-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+ 
+  .badge-myth {
+    background: rgba(139,32,32,0.1);
+    color: var(--myth-red);
+  }
+ 
+  .badge-truth {
+    background: rgba(42,92,58,0.1);
+    color: var(--truth-green);
+  }
+ 
+  .myth-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--myth-red);
+    line-height: 1.45;
+    font-weight: 400;
+  }
+ 
+  .myth-a {
+    font-size: 0.88rem;
+    color: var(--truth-green);
+    line-height: 1.65;
+    margin-bottom: 0.9rem;
+  }
+ 
+  .myth-why {
+    font-size: 0.78rem;
+    color: var(--why-muted);
+    font-style: italic;
+    line-height: 1.6;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(74,37,21,0.1);
+    letter-spacing: 0.01em;
+  }
+ 
+  .myth-why::before {
+    content: '⚠ ';
+    font-style: normal;
+    color: var(--gold);
+  }
+ 
+  /* ── SOLUTIONS ────────────────────────── */
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+ 
+  .solution-card {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(232,213,176,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+ 
+  .solution-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+ 
+  .solution-card:last-child {
+    border-right: none;
+  }
+ 
+  .solution-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: rgba(232,213,176,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+ 
+  .solution-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+ 
+  .solution-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--crema);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+ 
+  .solution-subtitle {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+ 
+  .solution-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+ 
+  .solution-point {
+    font-size: 0.83rem;
+    color: rgba(232,213,176,0.75);
+    line-height: 1.6;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+ 
+  .solution-point::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+ 
+  .solution-point strong {
+    color: var(--crema);
+    font-weight: 500;
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+ 
+  /* ── FOOTER BAR ───────────────────────── */
+  .footer-bar {
+    background: var(--espresso);
+    padding: 2.5rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+ 
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+ 
+  .footer-text {
+    font-size: 0.72rem;
+    color: rgba(232,213,176,0.4);
+    letter-spacing: 0.08em;
+    text-align: right;
+    line-height: 1.6;
+  }
+ 
+  /* ── DIVIDER ──────────────────────────── */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 8vw;
+  }
+ 
+  /* ── ANIMATIONS ───────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* ── RESPONSIVE ───────────────────────── */
+  @media (max-width: 768px) {
+    .myth-card {
+      grid-template-columns: 1fr;
+    }
+    .myth-left {
+      border-right: none;
+      border-bottom: 1px solid rgba(74,37,21,0.12);
+      padding: 2rem 0 1.5rem;
+    }
+    .myth-right {
+      padding: 1.5rem 0 2rem;
+    }
+    .solutions-grid {
+      grid-template-columns: 1fr;
+    }
+    .solution-card {
+      border-right: none;
+      border-bottom: 1px solid rgba(232,213,176,0.12);
+    }
+    .footer-bar {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-text { text-align: center; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ── HERO ──────────────────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">Wetenschappelijk inzicht · Voeding & Fysiologie</p>
+  <h1 class="hero-title">Koffie<br><em>&amp; je hart</em></h1>
+  <p class="hero-subtitle">Wat mensen geloven — en wat de wetenschap echt zegt</p>
+  <div class="hero-rule"></div>
+  <p class="hero-dek">Gebaseerd op peer-reviewed onderzoek · Onafhankelijke bronnen</p>
+</section>
+ 
+<!-- ── STUDY BANNER ──────────────────────── -->
+<section class="study-banner">
+  <p class="study-label">Wetenschappelijk bewijs</p>
+  <p class="study-citation">
+    Een Zweedse cohortstudie — <strong>Tverdal et al., 2020,
+    European Journal of Preventive Cardiology</strong> —
+    volgde 508.000 mensen over een periode van twintig jaar en vond:
+  </p>
+  <div class="findings">
+    <div class="finding">
+      <span class="finding-icon">▸</span>
+      <p class="finding-text">
+        Gefilterde koffie toonde een <strong>15% lager cardiovasculair sterftecijfer</strong>
+        in vergelijking met ongefiltreerde koffie
+      </p>
+    </div>
+    <div class="finding">
+      <span class="finding-icon">▸</span>
+      <p class="finding-text">
+        Gefilterde koffie had zelfs een <strong>lager sterftecijfer dan helemaal geen koffie</strong> drinken
+      </p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── MYTHS ─────────────────────────────── -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="section-number">Deel 01 · Misconcepties</span>
+    <h2 class="section-title">Wat mensen denken —<br>en wat er echt waar is</h2>
+    <div class="section-title-rule"></div>
+  </div>
+ 
+  <div class="myths-grid">
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"Koffie is gewoon een drankje"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Koffie is een biologisch actieve stof die je hart, bloeddruk en slaap direct beïnvloedt. Je onderschat wat je de hele dag binnenkrijgt.</p>
+        <p class="myth-why">Je lichaam reageert fysiologisch op elke kopje — ook als je dat niet voelt.</p>
+      </div>
+    </div>
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"Ik drink al jaren koffie, dus het kan niet zo erg zijn"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Je lichaam went aan cafeïne — maar het cardiovasculaire effect verdwijnt niet, het wordt onzichtbaar.</p>
+        <p class="myth-why">Gewenning maskeert schade. Wat je niet voelt, bestaat wél.</p>
+      </div>
+    </div>
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"6–7 kopjes is veel, maar niet gevaarlijk"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Bij een beschadigd hart verhoogt cafeïne het risico op hartritmestoornissen meetbaar.</p>
+        <p class="myth-why">De dosis maakt het verschil — en 6–7 kopjes per dag is klinisch relevant te veel.</p>
+      </div>
+    </div>
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"Tot 8 uur 's avonds is prima, ik slaap toch goed"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Cafeïne is om 02:00 's nachts nog half actief in je bloed. Slechte slaapkwaliteit verhoogt bloeddruk én cortisol.</p>
+        <p class="myth-why">Extra belasting voor een kwetsbaar hart — ook als je het slapen zelf niet als probleem ervaart.</p>
+      </div>
+    </div>
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"Cafeïne werkt een paar uur en daarna ben je er klaar mee"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Cafeïne heeft een halfwaardetijd van 5–6 uur. Een kopje om 20:00 betekent om 01:00 nog de helft actief — om 07:00 nog een kwart.</p>
+        <p class="myth-why">Bij 6–7 kopjes per dag daalt het cafeïneniveau in het bloed nooit echt naar nul.</p>
+      </div>
+    </div>
+ 
+    <div class="myth-card">
+      <div class="myth-left">
+        <span class="myth-badge badge-myth">Mythe</span>
+        <p class="myth-q">"Nespresso is gefilterd en schoon"</p>
+      </div>
+      <div class="myth-right">
+        <span class="myth-badge badge-truth">Werkelijkheid</span>
+        <p class="myth-a">Nespresso heeft geen papieren filter. Cholesterolverhogende stoffen (cafestol, kahweol) passeren ongehinderd in het kopje.</p>
+        <p class="myth-why">Dagelijkse LDL-verhoging bij iemand met al een kwetsbaar hart en beschadigd vaatstelsel is geen detail.</p>
+      </div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<div class="gold-rule"></div>
+ 
+<!-- ── SOLUTIONS ──────────────────────────── -->
+<section class="section section-dark">
+  <div class="section-header">
+    <span class="section-number" style="color:var(--gold-light)">Deel 02 · De oplossing</span>
+    <h2 class="section-title">Zelfde ritueel — wél veilig</h2>
+    <div class="section-title-rule"></div>
+  </div>
+ 
+  <div class="solutions-grid">
+ 
+    <div class="solution-card">
+      <div class="solution-number">01</div>
+      <span class="solution-icon">☕</span>
+      <h3 class="solution-title">De bonen</h3>
+      <p class="solution-subtitle">Arabica · Cafeïnevrij</p>
+      <ul class="solution-points">
+        <li class="solution-point">
+          <strong>Let op</strong>
+          Controleer de decafeïneringsmethode op de verpakking. Staat er niets? Dan is het vrijwel zeker chemisch gedaan.
+        </li>
+        <li class="solution-point">
+          <strong>Kies</strong>
+          Swiss Water Process of CO₂-extractie — zonder chemische residuen, met behoud van beschermende polyfenolen.
+        </li>
+        <li class="solution-point">
+          <strong>Waarom</strong>
+          Geen cafeïne-opstapeling. Geen aritmierisico. Beschermende stoffen blijven intact.
+        </li>
+      </ul>
+    </div>
+ 
+    <div class="solution-card">
+      <div class="solution-number">02</div>
+      <span class="solution-icon">⚙️</span>
+      <h3 class="solution-title">De maler</h3>
+      <p class="solution-subtitle">Versgemalen · Direct voor gebruik</p>
+      <ul class="solution-points">
+        <li class="solution-point">
+          <strong>Let op</strong>
+          Voorgemalen koffie oxideert na opening en verliest snel zijn bioactieve stoffen.
+        </li>
+        <li class="solution-point">
+          <strong>Kies</strong>
+          Een goede bonenmaler en maal direct vóór het zetten — geen compromis op smaak of kwaliteit.
+        </li>
+        <li class="solution-point">
+          <strong>Waarom</strong>
+          Versgemalen koffie bevat aanzienlijk meer polyfenolen en antioxidanten dan voorgemalen varianten.
+        </li>
+      </ul>
+    </div>
+ 
+    <div class="solution-card">
+      <div class="solution-number">03</div>
+      <span class="solution-icon">🔬</span>
+      <h3 class="solution-title">Het apparaat</h3>
+      <p class="solution-subtitle">Filterkoffie · Papieren filter</p>
+      <ul class="solution-points">
+        <li class="solution-point">
+          <strong>Let op</strong>
+          Alleen een papieren filter werkt — een metalen zeef (espresso, French press) houdt cafestol en kahweol niet tegen.
+        </li>
+        <li class="solution-point">
+          <strong>Kies</strong>
+          Een filterkoffieapparaat met papieren filters. Simpel, goedkoop, en wetenschappelijk het meest onderbouwd.
+        </li>
+        <li class="solution-point">
+          <strong>Waarom</strong>
+          Elimineert cholesterolverhogende stoffen volledig. De Tverdal-studie toonde 15% lager cardiovasculair sterftecijfer aan voor gefilterde koffie.
+        </li>
+      </ul>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer class="footer-bar">
+  <span class="footer-logo">Koffie &amp; je hart</span>
+  <p class="footer-text">
+    Gebaseerd op peer-reviewed wetenschappelijk onderzoek<br>
+    Uitsluitend onafhankelijke bronnen · Voeding &amp; Fysiologie
+  </p>
+</footer>
+ 
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+ 
+  document.querySelectorAll('.myth-card').forEach((el, i) => {
+    el.dataset.delay = i * 80;
+    observer.observe(el);
+  });
+ 
+  document.querySelectorAll('.solution-card').forEach((el, i) => {
+    el.dataset.delay = i * 120;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
